@@ -741,46 +741,11 @@ export default function ChatWindow({
     <div className="flex h-[100dvh] max-h-[100dvh] flex-col overflow-hidden bg-canvas">
       {/* ---- Header ---- */}
       <header className="flex shrink-0 items-center justify-between border-b border-white/[0.08] bg-surface/90 px-4 py-3 backdrop-blur-md sm:px-6">
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-sm bg-accent" />
-            <h1 className="text-base font-bold tracking-tight text-[#f4f4f0] sm:text-lg">
-              StrangerChat
-            </h1>
-          </div>
-
-          {/* Live Status Pill */}
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-surface-light px-2.5 py-1 font-mono text-[11px] font-medium">
-            {chatState === 'idle' && (
-              <>
-                <span className="h-1.5 w-1.5 rounded-full bg-zinc-500" />
-                <span className="text-zinc-400">Standby</span>
-              </>
-            )}
-            {chatState === 'searching' && (
-              <>
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-                </span>
-                <span className="text-accent">
-                  Matching {formatElapsed(searchSeconds)}
-                </span>
-              </>
-            )}
-            {chatState === 'connected' && (
-              <>
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                <span className="text-emerald-400">Live</span>
-              </>
-            )}
-            {chatState === 'disconnected' && (
-              <>
-                <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
-                <span className="text-red-400">Ended</span>
-              </>
-            )}
-          </div>
+        <div className="flex items-center gap-2">
+          <span className="h-2.5 w-2.5 rounded-sm bg-accent" />
+          <h1 className="text-base font-bold tracking-tight text-[#f4f4f0] sm:text-lg">
+            StrangerChat
+          </h1>
         </div>
 
         {/* Header Actions */}
