@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
+import Link from 'next/link';
 import LoginButton from '@/components/LoginButton';
 
 export default async function Home({
@@ -50,6 +51,23 @@ export default async function Home({
 
           <LoginButton useDirectGoogleOAuth={useDirectGoogleOAuth} />
 
+          <p className="mt-4 text-center text-[11px] leading-relaxed text-zinc-500">
+            By continuing, you confirm you are 18+ and agree to our{' '}
+            <Link
+              href="/terms"
+              className="text-zinc-300 underline underline-offset-2 hover:text-white"
+            >
+              Terms &amp; Rules
+            </Link>{' '}
+            and{' '}
+            <Link
+              href="/privacy"
+              className="text-zinc-300 underline underline-offset-2 hover:text-white"
+            >
+              Privacy Policy
+            </Link>
+            .
+          </p>
         </div>
       </div>
     </main>
