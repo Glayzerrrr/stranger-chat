@@ -218,7 +218,7 @@ export default function AdminDashboard({
             </Link>
             <button
               onClick={handleSignOut}
-              className="cursor-pointer rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-500 transition-colors hover:bg-white/[0.05] hover:text-zinc-200"
+              className="cursor-pointer rounded-lg border border-white/10 bg-surface-light px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-white/20 hover:bg-surface-lighter hover:text-white"
             >
               Sign out
             </button>

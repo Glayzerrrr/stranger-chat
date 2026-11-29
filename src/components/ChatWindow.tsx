@@ -56,6 +56,7 @@ export default function ChatWindow({
   const [strangerTyping, setStrangerTyping] = useState(false);
   const [roomId, setRoomId] = useState<string | null>(null);
   const [partnerId, setPartnerId] = useState<string | null>(null);
+  const [endedByMe, setEndedByMe] = useState(false);
   const [searchSeconds, setSearchSeconds] = useState(0);
 
   // ---- Report & Admin Ban modal + feedback toast ----
@@ -217,6 +218,7 @@ export default function ChatWindow({
 
       setRoomId(newRoomId);
       setPartnerId(newPartnerId);
+      setEndedByMe(false);
       setChatState('connected');
       setMessages([]);
       setStrangerTyping(false);
@@ -357,6 +359,7 @@ export default function ChatWindow({
     setStrangerTyping(false);
     setRoomId(null);
     setPartnerId(null);
+    setEndedByMe(false);
     setReportedRoomId(null);
     setReportModalOpen(false);
     setChatState('searching');
@@ -556,7 +559,14 @@ export default function ChatWindow({
     [chatState, currentUserId],
   );
 
-  // ---- Skip / Cancel / Sign out ----
+  // ---- End / Skip / Cancel / Sign out ----
+  const endChat = useCallback(() => {
+    cleanup(true);
+    setEndedByMe(true);
+    setStrangerTyping(false);
+    setChatState('disconnected');
+  }, [cleanup]);
+
   const skipChat = useCallback(() => {
     findMatch();
   }, [findMatch]);
@@ -811,7 +821,7 @@ export default function ChatWindow({
           )}
           <button
             onClick={signOut}
-            className="cursor-pointer rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-500 transition-colors hover:bg-white/[0.05] hover:text-zinc-200"
+            className="cursor-pointer rounded-lg border border-white/10 bg-surface-light px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-white/20 hover:bg-surface-lighter hover:text-white"
           >
             Sign out
           </button>
@@ -974,7 +984,7 @@ export default function ChatWindow({
                 <div className="mt-6 flex items-center gap-3">
                   <div className="h-px flex-1 bg-red-500/20" />
                   <span className="font-mono text-[11px] uppercase tracking-wider text-red-400/90">
-                    Stranger disconnected
+                    {endedByMe ? 'You ended the chat' : 'Stranger disconnected'}
                   </span>
                   <div className="h-px flex-1 bg-red-500/20" />
                 </div>
@@ -997,6 +1007,14 @@ export default function ChatWindow({
         {chatState === 'connected' && (
           <div className="mx-auto max-w-2xl">
             <form onSubmit={sendMessage} className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={endChat}
+                title="End chat without matching again"
+                className="shrink-0 cursor-pointer rounded-xl border border-white/10 bg-surface-light px-2.5 py-2.5 text-xs font-semibold text-zinc-400 transition-colors hover:border-red-500/35 hover:bg-red-500/10 hover:text-red-300 active:scale-[0.97] sm:px-3"
+              >
+                End
+              </button>
               <button
                 type="button"
                 onClick={skipChat}
