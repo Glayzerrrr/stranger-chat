@@ -15,7 +15,7 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'StrangerChat — 1-on-1 Anonymous Text Chat',
+  title: 'OmeTalk',
   description:
     'Talk one-on-one with random strangers. No profiles, no chat logs, just real conversations.',
 };

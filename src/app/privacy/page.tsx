@@ -3,9 +3,9 @@ import Link from 'next/link';
 import BrandLogo from '@/components/BrandLogo';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — StrangerChat (ometalk.me)',
+  title: 'Privacy Policy — OmeTalk',
   description:
-    'Detailed Privacy Policy explaining authentication data, ephemeral chat handling, report retention, third-party processors, and user controls on ometalk.me.',
+    'Privacy Policy explaining authentication data, ephemeral chat handling, report retention, and user controls on OmeTalk (ometalk.me).',
 };
 
 const SECTIONS = [
@@ -33,7 +33,7 @@ export default function PrivacyPage() {
             className="inline-flex items-center gap-2.5 text-sm font-bold tracking-tight text-[#f4f4f0]"
           >
             <BrandLogo size={24} />
-            StrangerChat
+            OmeTalk
           </Link>
           <div className="flex items-center gap-3 text-xs">
             <Link
@@ -61,7 +61,7 @@ export default function PrivacyPage() {
               Privacy Policy
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-              This Privacy Policy describes how StrangerChat (accessible at{' '}
+              This Privacy Policy describes how OmeTalk (accessible at{' '}
               <span className="text-zinc-200">ometalk.me</span> and{' '}
               <span className="text-zinc-200">www.ometalk.me</span>) handles
               account, technical, and moderation information when you use the
@@ -99,7 +99,7 @@ export default function PrivacyPage() {
                 1. Privacy Model Overview
               </h2>
               <p className="mt-2 text-zinc-400">
-                StrangerChat is built to keep your real identity hidden from
+                OmeTalk is built to keep your real identity hidden from
                 other chat users while still preventing automated spam and
                 enforcing bans against abusive accounts. Strangers only see the
                 text messages you explicitly type during a session — never your
@@ -373,7 +373,7 @@ export default function PrivacyPage() {
                 <li>
                   You can sign out at any time using the{' '}
                   <strong className="text-zinc-200">Sign out</strong> button, and
-                  you can revoke StrangerChat&apos;s Google OAuth access at any
+                  you can revoke OmeTalk&apos;s Google OAuth access at any
                   time via your Google Account permissions page.
                 </li>
                 <li>

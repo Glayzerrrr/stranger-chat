@@ -745,7 +745,7 @@ export default function ChatWindow({
         <div className="flex items-center gap-2.5">
           <BrandLogo size={26} />
           <h1 className="text-base font-bold tracking-tight text-[#f4f4f0] sm:text-lg">
-            StrangerChat
+            OmeTalk
           </h1>
         </div>
 

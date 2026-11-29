@@ -31,7 +31,7 @@ export default async function Home({
           </div>
 
           <h1 className="text-4xl font-extrabold tracking-tight text-[#f4f4f0] sm:text-5xl">
-            StrangerChat<span className="text-accent">.</span>
+            OmeTalk<span className="text-accent">.</span>
           </h1>
 
           <p className="mt-3 text-base leading-relaxed text-zinc-400">

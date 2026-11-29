@@ -195,7 +195,7 @@ export default function AdminDashboard({
             <Link href="/chat" className="flex items-center gap-2.5">
               <BrandLogo size={26} />
               <span className="text-base font-bold tracking-tight sm:text-lg">
-                StrangerChat
+                OmeTalk
               </span>
             </Link>
             <span className="rounded-md border border-white/15 bg-surface-lighter px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-accent">

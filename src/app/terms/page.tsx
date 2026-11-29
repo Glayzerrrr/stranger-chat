@@ -3,9 +3,9 @@ import Link from 'next/link';
 import BrandLogo from '@/components/BrandLogo';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service & Community Rules — StrangerChat (ometalk.me)',
+  title: 'Terms — OmeTalk',
   description:
-    'Full Terms of Service, 18+ eligibility rules, moderation policy, and liability disclaimers for StrangerChat (ometalk.me).',
+    'Terms of Service, 18+ eligibility rules, moderation policy, and disclaimers for OmeTalk (ometalk.me).',
 };
 
 const SECTIONS = [
@@ -34,7 +34,7 @@ export default function TermsPage() {
             className="inline-flex items-center gap-2.5 text-sm font-bold tracking-tight text-[#f4f4f0]"
           >
             <BrandLogo size={24} />
-            StrangerChat
+            OmeTalk
           </Link>
           <div className="flex items-center gap-3 text-xs">
             <Link
@@ -63,7 +63,7 @@ export default function TermsPage() {
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-zinc-400">
               Please read these Terms of Service (&ldquo;Terms&rdquo;) carefully
-              before using StrangerChat at{' '}
+              before using OmeTalk at{' '}
               <span className="text-zinc-200">ometalk.me</span> and{' '}
               <span className="text-zinc-200">www.ometalk.me</span> (collectively,
               the &ldquo;Service&rdquo;). By signing in, starting a chat, or
