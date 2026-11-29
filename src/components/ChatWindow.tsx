@@ -12,6 +12,7 @@ import { createClient } from '@/lib/supabase/client';
 import { filterMessage } from '@/lib/wordFilter';
 import type { Message, ChatState } from '@/lib/types';
 import SuspendedView from './SuspendedView';
+import BrandLogo from './BrandLogo';
 
 const REPORT_REASONS = [
   'Spam or bot',
@@ -741,8 +742,8 @@ export default function ChatWindow({
     <div className="flex h-[100dvh] max-h-[100dvh] flex-col overflow-hidden bg-canvas">
       {/* ---- Header ---- */}
       <header className="flex shrink-0 items-center justify-between border-b border-white/[0.08] bg-surface/90 px-4 py-3 backdrop-blur-md sm:px-6">
-        <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-sm bg-accent" />
+        <div className="flex items-center gap-2.5">
+          <BrandLogo size={26} />
           <h1 className="text-base font-bold tracking-tight text-[#f4f4f0] sm:text-lg">
             StrangerChat
           </h1>

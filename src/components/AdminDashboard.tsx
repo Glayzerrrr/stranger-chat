@@ -4,6 +4,7 @@ import { useState, useMemo, useCallback, type FormEvent } from 'react';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
 import type { Message } from '@/lib/types';
+import BrandLogo from './BrandLogo';
 
 export type AdminReport = {
   id: string;
@@ -191,8 +192,8 @@ export default function AdminDashboard({
       <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-surface/90 px-4 py-3 backdrop-blur-md sm:px-6">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <Link href="/chat" className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-sm bg-accent" />
+            <Link href="/chat" className="flex items-center gap-2.5">
+              <BrandLogo size={26} />
               <span className="text-base font-bold tracking-tight sm:text-lg">
                 StrangerChat
               </span>

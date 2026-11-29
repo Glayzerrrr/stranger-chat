@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import BrandLogo from '@/components/BrandLogo';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy — StrangerChat (ometalk.me)',
@@ -29,9 +30,9 @@ export default function PrivacyPage() {
         <div className="mb-8 flex items-center justify-between gap-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-bold tracking-tight text-[#f4f4f0]"
+            className="inline-flex items-center gap-2.5 text-sm font-bold tracking-tight text-[#f4f4f0]"
           >
-            <span className="h-2.5 w-2.5 rounded-sm bg-accent" />
+            <BrandLogo size={24} />
             StrangerChat
           </Link>
           <div className="flex items-center gap-3 text-xs">

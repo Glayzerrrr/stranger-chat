@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import LoginButton from '@/components/LoginButton';
+import BrandLogo from '@/components/BrandLogo';
 
 export default async function Home({
   searchParams,
@@ -25,9 +26,8 @@ export default async function Home({
       <div className="w-full max-w-md">
         {/* Brand Header */}
         <div className="mb-8 text-center">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-surface px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-zinc-400">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            1-on-1 Text Chat
+          <div className="mb-4 flex justify-center">
+            <BrandLogo size={52} />
           </div>
 
           <h1 className="text-4xl font-extrabold tracking-tight text-[#f4f4f0] sm:text-5xl">
