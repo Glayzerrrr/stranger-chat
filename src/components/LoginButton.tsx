@@ -3,7 +3,11 @@
 import { useState, useEffect } from 'react';
 import { createClient } from '@/lib/supabase/client';
 
-export default function LoginButton() {
+export default function LoginButton({
+  useDirectGoogleOAuth = false,
+}: {
+  useDirectGoogleOAuth?: boolean;
+}) {
   const [loading, setLoading] = useState(false);
   const [checkingSession, setCheckingSession] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -31,6 +35,12 @@ export default function LoginButton() {
     try {
       setLoading(true);
       setErrorMsg(null);
+
+      if (useDirectGoogleOAuth) {
+        window.location.href = '/api/auth/google';
+        return;
+      }
+
       const supabase = createClient();
       const { data, error } = await supabase.auth.signInWithOAuth({
         provider: 'google',

@@ -15,6 +15,9 @@ export default async function Home({
   if (user && !user.is_anonymous) redirect('/chat');
 
   const authError = searchParams?.error === 'auth';
+  const useDirectGoogleOAuth = Boolean(
+    process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET,
+  );
 
   return (
     <main className="relative flex min-h-[100dvh] flex-col items-center justify-center bg-canvas bg-dot-grid px-4 py-12">
@@ -45,7 +48,7 @@ export default async function Home({
             </div>
           )}
 
-          <LoginButton />
+          <LoginButton useDirectGoogleOAuth={useDirectGoogleOAuth} />
 
         </div>
       </div>
