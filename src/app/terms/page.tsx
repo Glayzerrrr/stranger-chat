@@ -309,9 +309,9 @@ export default function TermsPage() {
                     Automatic &amp; Manual Bans:
                   </strong>{' '}
                   Accounts that accumulate multiple unique user reports (currently
-                  5 unique reports) are automatically suspended, and platform
-                  moderators may manually ban any account immediately upon
-                  reviewing a report or witnessing a violation.
+                  5 unique reports within 24 hours) are automatically suspended,
+                  and platform moderators may manually ban any account immediately
+                  upon reviewing a report or witnessing a violation.
                 </li>
                 <li>
                   <strong className="text-zinc-200">No Abuse of Reports:</strong>{' '}

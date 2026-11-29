@@ -42,7 +42,7 @@ WHERE id IN (
   'ec21dd83-b96c-452d-a710-20a117e3aedd'
 );
 
--- 6. Prevent auto-ban from locking out admin accounts
+-- 6. Prevent auto-ban from locking out admin accounts (rolling 24h window)
 CREATE OR REPLACE FUNCTION submit_report(
   p_reported_id uuid,
   p_room_id     text,
@@ -55,7 +55,7 @@ SECURITY DEFINER
 SET search_path = ''
 AS $$
 DECLARE
-  current_count integer;
+  recent_unique_reporters integer;
 BEGIN
   IF auth.uid() = p_reported_id THEN
     RAISE EXCEPTION 'You cannot report yourself';
@@ -73,13 +73,19 @@ BEGIN
 
   UPDATE public.profiles
   SET report_count = report_count + 1
-  WHERE id = p_reported_id
-  RETURNING report_count INTO current_count;
+  WHERE id = p_reported_id;
 
-  IF current_count >= 5 THEN
+  SELECT COUNT(DISTINCT r.reporter_id)
+  INTO recent_unique_reporters
+  FROM public.reports r
+  WHERE r.reported_id = p_reported_id
+    AND r.status != 'dismissed'
+    AND r.created_at >= now() - interval '24 hours';
+
+  IF recent_unique_reporters >= 5 THEN
     UPDATE public.profiles
     SET is_banned  = true,
-        ban_reason = 'Auto-banned: too many reports from other users'
+        ban_reason = 'Auto-banned: 5 unique reports within 24 hours'
     WHERE id = p_reported_id AND is_admin = false;
   END IF;
 END;
