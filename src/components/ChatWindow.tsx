@@ -287,7 +287,9 @@ export default function ChatWindow({
             clearTimeout(typingTimeoutRef.current);
             setStrangerTyping(false);
 
-            const { filtered } = filterMessage(payload.text);
+            const { filtered, blocked } = filterMessage(payload.text);
+            if (blocked) return;
+
             setMessages((prev) => [
               ...prev,
               {
@@ -505,7 +507,14 @@ export default function ChatWindow({
         return;
       }
 
-      const { filtered } = filterMessage(text);
+      const { filtered, blocked, blockReason } = filterMessage(text);
+      if (blocked) {
+        showToast(
+          blockReason || "Message blocked — keep chats anonymous!",
+          'error',
+        );
+        return;
+      }
 
       const message: Message = {
         id: crypto.randomUUID(),
@@ -533,7 +542,7 @@ export default function ChatWindow({
         payload: { sender_id: currentUserId },
       });
     },
-    [inputText, chatState, currentUserId],
+    [inputText, chatState, currentUserId, showToast],
   );
 
   // ---- Typing indicator ----
