@@ -23,6 +23,7 @@ const GENDER_OR_NAME_PATTERNS: RegExp[] = [
   /\b(?:m\s*(?:or|\/)\s*f|f\s*(?:or|\/)\s*m)\b/i,
   /\b(?:u|you|are u|are you|r u)\s+[mf]\b/i,
   /\b(?:asl|a\/s\/l)\b/i,
+  /\b(?:male|female)\b/i,
   /^(?:ur|your)?\s*(?:name|gender)\s*(?:pls|please)?[?!.]*$/i,
   /\b(?:what(?:'?s|s| is)?\s+(?:ur|your)\s+gender|(?:ur|your)\s+gender|are\s+(?:you|u)\s+(?:a\s+)?(?:guy|boy|girl|male|female|man|woman|dude|chick)|(?:boy|guy|dude)\s+or\s+(?:girl|woman|chick)|(?:girl|woman)\s+or\s+(?:boy|guy|dude)|male\s+or\s+female|female\s+or\s+male)\b/i,
   /\b(?:what(?:'?s|s| is)?\s+(?:ur|your)\s+(?:real\s+|first\s+)?name|tell\s+me\s+(?:ur|your)\s+name|drop\s+(?:ur|your)\s+name|may\s+i\s+know\s+(?:ur|your)\s+name|can\s+i\s+(?:get|know|ask)\s+(?:ur|your)\s+name)\b/i,
